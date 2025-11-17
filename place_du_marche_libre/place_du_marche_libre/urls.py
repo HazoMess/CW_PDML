@@ -22,6 +22,9 @@ from marketplace import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('marketplace/',include('marketplace.urls')),
+    path('sign_in/',views.sign_in),
+    path('login/',views.login),
+    path('',views.accueil)
 ]
 
 if settings.DEBUG:

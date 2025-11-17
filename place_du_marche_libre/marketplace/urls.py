@@ -1,7 +1,9 @@
 from django.urls import path
 from . import views
+from django.views.generic import *
+from django import forms
 
 urlpatterns = [
-    path('',views.accueil),
+    path('',views.liste_annonce),
     path('ad/',views.afficher_annonce),
 ]

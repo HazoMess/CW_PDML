@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<head>
+    <title>Inscription</title>
+    {% if error %}
+        ❌ Les mots de passe ne correspondent pas ❌
+    {% else %}
+        Inscription
+    {% endif %}
+
+</head>
+<body>
+    <form action="" method="post" novalidate>
+    {% csrf_token %}
+    {{ form }}
+    <input type="submit" value="Envoyer">
+    </form>
+</body>

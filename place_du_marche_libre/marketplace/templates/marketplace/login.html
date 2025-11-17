@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<head>
+    <title>Connexion</title>
+    {% if error %}
+        ❌ Informations erronées ❌
+    {% else %}
+        Connexion
+    {% endif %}
+</head>
+<body>
+    <form action="" method="post" novalidate>
+    {% csrf_token %}
+    {{ form }}
+    <input type="submit" value="Envoyer">
+    </form>
+</body>
