@@ -19,7 +19,7 @@ class WelcomePageTest(TestCase):
         
 class AdPageTest(TestCase):
     def test_root_url_resolves_to_ad_page_view(self):
-        found = resolve('/marketplace/ad')
+        found = resolve('/marketplace/ad/')
         self.assertEqual(found.func, afficher_annonce)
     
     def test_ad_page_returns_correct_html(self):
