@@ -22,4 +22,10 @@ def afficher_annonce(request):
 
 def depot(request) :
     form = DepotAnnonce()
+    if request.method == 'POST':
+    # créer une instance de notre formulaire et le remplir avec les données POST
+        form = DepotAnnonce(request.POST)
+    else:
+    # ceci doit être une requête GET, donc créer un formulaire vide
+        form = DepotAnnonce()
     return render(request, 'marketplace/depot.html', {'form': form})
