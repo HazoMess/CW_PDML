@@ -22,8 +22,8 @@ from marketplace import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('marketplace/',include('marketplace.urls')),
-    path('sign_in/',views.sign_in),
-    path('login/',views.login),
+    path('sign_in/',views.sign_in_form),
+    path('login/',views.login_form),
     path('',views.accueil)
 ]
 

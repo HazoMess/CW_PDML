@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <head>
     <title>Inscription</title>
-    {% if error %}
-        ❌ Les mots de passe ne correspondent pas ❌
-    {% else %}
-        Inscription
-    {% endif %}
-
+    Inscription
 </head>
 <body>
     <form action="" method="post" novalidate>
     {% csrf_token %}
     {{ form }}
+    {% if erreur_mdp %}
+    ❌ Les mots de passe ne correspondent pas ❌
+    {% endif %}
+    {% if erreur_login is not None %}
+    ❌ Le nom d'utilisateur {{ erreur_login }} est déjà pris ❌
+    {%endif%}
+    <br>
     <input type="submit" value="Envoyer">
     </form>
 </body>
