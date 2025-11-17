@@ -3,7 +3,7 @@ from django.db import models
 class Membre(models.Model):     # Classe des membres vendeurs 
   nom = models.CharField(max_length=50)
   prenom = models.CharField(max_length=50)
-  numero = models.IntegerField(max_length=10, blank=True) # Numéro de téléphone optionnel
+  numero = models.IntegerField(blank=True) # Numéro de téléphone optionnel
   mail_contact = models.EmailField() # Email de contact (pas forcément unique)
   
 class Login(models.Model):    # Classe de connexion
