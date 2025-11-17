@@ -1,5 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+
+from marketplace.forms import DepotAnnonce
 # Create your views here.
 
 def accueil(request):
@@ -15,3 +17,9 @@ def afficher_annonce(request):
     #On affiche les informations d'une annonce
     message = "Voici les informations d'une annonce"
     return HttpResponse(message)
+
+
+
+def depot(request) :
+    form = DepotAnnonce()
+    return render(request, 'marketplace/depot.html', {'form': form})
