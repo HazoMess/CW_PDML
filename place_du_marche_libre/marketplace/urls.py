@@ -4,6 +4,6 @@ from . import views
 urlpatterns = [
     path('',views.accueil),
     path('ad/',views.liste_annonce),
-    path('produit/<str:product_name>/', views.produit_detail),
+    path('ad/<int:annonce_id>/', views.afficher_annonce, name='afficher_annonce'),
 
 ]
