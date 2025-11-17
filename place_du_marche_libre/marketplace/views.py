@@ -1,5 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from .models import Annonce
+
 # Create your views here.
 
 def accueil(request):
@@ -7,9 +9,11 @@ def accueil(request):
     return HttpResponse(message)
 
 def liste_annonce(request):
-    #On liste les annonces avec Product.objects.all() et on les affiche
-    message = "Voici la liste des annonces"
-    return HttpResponse(message)
+    annonces = Annonce.objects.filter(fini=False).order_by('-date_publication')  # récupère les annonces non terminées
+    context = {
+        'annonces': annonces,
+    }
+    return render(request, 'annonces/liste_annonce.html', context)
 
 def afficher_annonce(request):
     #On affiche les informations d'une annonce
