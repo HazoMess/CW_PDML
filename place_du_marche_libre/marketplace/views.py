@@ -28,7 +28,6 @@ def afficher_annonce(request, annonce_id):
     return render(request, 'annonces/affiche_annonce.html', context)
 
 def login_form(request):
-    logout(request)
     form = Login() # création d'un formulaire pour se connecter
     erreur = False # erreur lorsque les identifiants sont erronés
     if request.method == 'POST':
