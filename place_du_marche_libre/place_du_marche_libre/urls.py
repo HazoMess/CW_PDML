@@ -24,7 +24,7 @@ urlpatterns = [
     path('marketplace/',include('marketplace.urls')),
     path('sign_in/',views.sign_in_form),
     path('login/',views.login_form),
-    path('',views.accueil)
+    path('',views.accueil),
 ]
 
 if settings.DEBUG:

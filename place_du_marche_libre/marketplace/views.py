@@ -22,6 +22,7 @@ def afficher_annonce(request):
     return HttpResponse(message)
 
 def login_form(request):
+    logout(request)
     form = Login() # création d'un formulaire pour se connecter
     erreur = False # erreur lorsque les identifiants sont erronés
     if request.method == 'POST':
@@ -69,9 +70,10 @@ def sign_in_form(request):
 def ajouter(request):
     if request.method == 'POST':
         if request.user.is_authenticated:
-            vendeur = Membre.objects.get(login_info__mail=request.user.nom + '_' + request.user.prenom)
+            identite = request.user.username.split("_")
+            vendeur = Membre.objects.get(prenom=identite[0],nom=identite[1])
         else:
-                # Gérer le cas où le Membre n'existe pas
+            # Gérer le cas où le Membre n'existe pas
             return render(request, 'marketplace/new_ad.html', {
                 'form': addannonce(), 
                 'error': True
