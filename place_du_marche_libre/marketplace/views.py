@@ -2,10 +2,10 @@ from django.shortcuts import render, get_object_or_404
 from django.shortcuts import render
 from django.http import HttpResponse, HttpResponseRedirect
 from django.contrib.auth.models import User
-from marketplace.forms import Sign_in, Login, AddAnnonce, Search    
+from marketplace.forms import Sign_in, Login, AddAnnonce, Search, FavorisForm
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
-from .models import Membre,Annonce
+from .models import Membre,Annonce, Favoris
 # Create your views here.
 
 def accueil(request):
@@ -35,9 +35,17 @@ def annonces(request):
 
 def afficher_annonce(request, annonce_id):
     # On récupère l'annonce correspondant à l'ID, sinon on renvoie une erreur 404
+    fav = FavorisForm() # création d'un formulaire pour ajouter/retirer des favoris
+    if request.method == 'POST': # si le formulaire a été soumis
+        choix = request.POST.get('favoris') # on récupère le choix de l'utilisateur (ajouter ou retirer des favoris)
+        if choix == 'ajouter' : 
+            Favoris.objects.create(membre=request.user.membre, annonce=get_object_or_404(Annonce, id=annonce_id))
+        elif choix == 'retirer' :
+            Favoris.objects.filter(membre=request.user.membre, annonce=get_object_or_404(Annonce, id=annonce_id)).delete()
+            
     annonce = get_object_or_404(Annonce, id=annonce_id)
     context = {
-        'annonce': annonce,
+            'annonce': annonce, 'fav': fav,
     }
     return render(request, 'annonces/affiche_annonce.html', context)
 

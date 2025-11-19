@@ -29,3 +29,13 @@ class Search(forms.Form):
         required=False,
         widget=forms.RadioSelect
     )
+    
+class FavorisForm(forms.Form):
+    favoris = forms.ChoiceField(
+        label = 'Favoris',
+        choices = [ ('ajouter', 'Ajouter aux favoris'), 
+                   ('retirer', 'Retirer des favoris'), ],
+        required = False,
+        widget = forms.RadioSelect
+    )
+                

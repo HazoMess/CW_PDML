@@ -15,4 +15,6 @@ class Annonce(models.Model):    # Classe des annonces
   fini = models.BooleanField(default=False) # Annonce en cours par défaut 
   vendeur = models.ForeignKey(Membre, on_delete=models.CASCADE) # Relation plusieurs-à-un avec Membre
 
-
+class Favoris(models.Model):  # Classe des favoris  
+    membre = models.ForeignKey(Membre, on_delete=models.CASCADE)  # Relation plusieurs-à-un avec Membre
+    annonce = models.ForeignKey(Annonce, on_delete=models.CASCADE)  # Relation plusieurs-à-un avec Annonce
