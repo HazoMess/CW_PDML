@@ -1,3 +1,4 @@
+from django.shortcuts import render, get_object_or_404
 from django.shortcuts import render
 from django.http import HttpResponse, HttpResponseRedirect
 from django.contrib.auth.models import User
@@ -12,14 +13,19 @@ def accueil(request):
     return HttpResponse(message)
 
 def liste_annonce(request):
-    #On liste les annonces avec Product.objects.all() et on les affiche
-    message = "Voici la liste des annonces"
-    return HttpResponse(message)
+    annonces = Annonce.objects.filter(fini=False).order_by('-date_publication')  # récupère les annonces non terminées
+    context = {
+        'annonces': annonces,
+    }
+    return render(request, 'annonces/liste_annonce.html', context)
 
-def afficher_annonce(request):
-    #On affiche les informations d'une annonce
-    message = "Voici les informations d'une annonce"
-    return HttpResponse(message)
+def afficher_annonce(request, annonce_id):
+    # On récupère l'annonce correspondant à l'ID, sinon on renvoie une erreur 404
+    annonce = get_object_or_404(Annonce, id=annonce_id)
+    context = {
+        'annonce': annonce,
+    }
+    return render(request, 'annonces/affiche_annonce.html', context)
 
 def login_form(request):
     logout(request)
