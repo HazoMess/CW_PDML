@@ -1,0 +1,14 @@
+<h1>Renseignez les détails de votre annonce :</h1>
+
+<form action="" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    {% if error %}
+        Vous ne pouvez pas créer d'annonces car vous n'êtes pas connecté.
+        <a href="/login/">Cliquez ici pour vous connecter</a>
+    {% endif %}
+
+    <br>
+    <input type="submit" value="Envoyer">
+</form>
