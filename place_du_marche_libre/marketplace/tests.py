@@ -1,55 +1,59 @@
-from django.urls import resolve
+from django.urls import resolve,reverse
 from django.test import TestCase
 from django.http import HttpResponse, HttpRequest
 from marketplace.views import *
+from .models import Membre,Annonce
+from django.contrib.auth import get_user
+
 
 # Create your tests here.
 
 class UsersTest(TestCase):
-    def test_root_url_resolves_to_welcome_page_view(self):
-        found = resolve('/')
-        self.assertEqual(found.func, accueil)
+    def test_sign_in_get(self):
+        response = self.client.get(reverse('sign_in_form'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "<form")  # Vérifie que le formulaire Sign_in est présent
     
-    def test_welcome_page_returns_correct_html(self):
-        request = HttpRequest()
-        response = accueil(request)
-        html = response.content.decode('utf8')
-        message = "Ceci est la page d'accueil"
-        self.assertTrue(html==message)
-        
-    def test_root_url_resolves_to_login_page_view(self):
-        found = resolve('/login/')
-        self.assertEqual(found.func, login_form)
-        
-    def test_root_url_resolves_to_sign_in_page_view(self):
-        found = resolve('/sign_in/')
-        self.assertEqual(found.func, sign_in_form)
+    def test_sign_in_post(self):
+        response = self.client.post(reverse('sign_in_form'),{'nom':'test','prenom':'test','numero':10,'mdp':'test','confirm_mdp':'test','email':'test@test.fr'})
+        self.assertEqual(response.status_code, 302) # Vérifie qu'il y a redirection
+        self.assertEqual(User.objects.count(), 1)
+        user = User.objects.first()
+        self.assertEqual(user.username, 'test_test')
     
-    def test_root_url_resolves_to_new_ad_page_view(self):
-        found = resolve('/marketplace/ajout_annonce/')
-        self.assertEqual(found.func, ajouter)
+    def test_login_get(self):
+        response = self.client.get(reverse('login_form'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "<form")  # Vérifie que le formulaire Login est présent
+    
+    def test_login_post(self):
+        User.objects.create_user(username='test_test', password='test')
+        response = self.client.post(reverse('login_form'),{'username':'test_test','password':'test'})
+        self.assertEqual(response.status_code, 302) # Vérifie qu'il y a redirection
+        user = get_user(self.client)
+        self.assertEqual(user.username, 'test_test')
         
 class MarketplaceTest(TestCase):
-    def test_root_url_resolves_to_marketplace_page_view(self):
-        found = resolve('/marketplace/')
-        self.assertEqual(found.func, liste_annonce)
+    def test_new_ad(self):
+        # Création de l'utilisateur et du membre lié
+        self.user = User.objects.create_user(username='test_test', password='test')
+        self.membre = Membre.objects.create(nom='test', prenom='test', numero=1, mail_contact='test@test.fr')
+        self.client.login(username='test_test', password='test')
+        # Données du formulaire (sans vendeur, car récupéré via request.user dans la vue)
+        annonce_details = {
+            'nom': 'test',
+            'description': 'test',
+            'prix': 1,
+        }
+        response = self.client.post(reverse('ajouter_annonce'), annonce_details)
+        self.assertEqual(response.status_code, 200) #status_code 200 = OK la requête a été traité avec succès
+        self.assertEqual(Annonce.objects.count(), 1)
+        annonce = Annonce.objects.first()
+        self.assertEqual(annonce.nom, 'test')
+        self.assertEqual(annonce.vendeur, self.membre)
         
-    def test_marketplace_page_returns_correct_html(self):
-        request = HttpRequest()
-        response = liste_annonce(request)
-        html = response.content.decode('utf8')
-        message = "Voici la liste des annonces"
-        self.assertTrue(html==message)
-    
-    def test_root_url_resolves_to_ad_page_view(self):
-        found = resolve('/marketplace/ad/')
-        self.assertEqual(found.func, afficher_annonce)
-    
-    def test_ad_page_returns_correct_html(self):
-        request = HttpRequest()
-        response = afficher_annonce(request)
-        html = response.content.decode('utf8')
-        message = "Voici les informations d'une annonce"
-        self.assertTrue(html==message)
+
+
+
     
     
