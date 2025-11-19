@@ -81,14 +81,14 @@ def ajouter(request):
         else:
             # Gérer le cas où le Membre n'existe pas
             return render(request, 'marketplace/new_ad.html', {
-                'form': addannonce(), 
+                'form': AddAnnonce(), 
                 'error': True
             })
-        form = addannonce(request.POST,request.FILES) 
+        form = AddAnnonce(request.POST,request.FILES) 
         carac = request.POST
         print(carac)
         produit = Annonce(nom=carac['nom'],description=carac['description'],prix=carac['prix'],image=carac['image'],vendeur=vendeur)
         produit.save()
     else:
-        form = addannonce()
+        form = AddAnnonce()
     return render(request,'marketplace/new_ad.html',{'form':form,'error':False})
