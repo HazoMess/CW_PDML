@@ -1,11 +1,12 @@
 from django.shortcuts import render, get_object_or_404
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import HttpResponse, HttpResponseRedirect
 from django.contrib.auth.models import User
 from marketplace.forms import Sign_in, Login, AddAnnonce
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from .models import Membre,Annonce
+
 # Create your views here.
 
 def accueil(request):
@@ -92,3 +93,23 @@ def ajouter(request):
     else:
         form = AddAnnonce()
     return render(request,'marketplace/new_ad.html',{'form':form,'error':False})
+
+
+
+def profil(request):
+    if request.user.is_authenticated:
+        utilisateur = request.user
+        membre = Membre.objects.get(nom=utilisateur.username)
+        annonces = Annonce.objects.filter(vendeur=membre).order_by('-date_publication')
+        
+        context = {
+            'membre': membre,
+            'annonces': annonces,
+            'nombre_annonces': annonces.count(),
+        }
+        
+        return render(request, 'profil.html', context)
+    else:
+        return redirect('login')
+        
+        

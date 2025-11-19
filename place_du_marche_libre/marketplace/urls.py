@@ -12,6 +12,7 @@ urlpatterns = [
     path('ad/',views.liste_annonce),
     path('ad/<int:annonce_id>/', views.afficher_annonce, name='afficher_annonce'),
     path('ajout_annonce/',views.ajouter),
+    path('profil/', views.profil, name='profil')
 ]
 
 if settings.DEBUG:
