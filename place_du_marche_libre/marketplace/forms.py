@@ -12,3 +12,8 @@ class Login(forms.Form):
     username = forms.CharField()
     password = forms.CharField(widget=forms.PasswordInput)
     
+class AddAnnonce(forms.Form):
+    nom = forms.CharField(max_length=100,required=True)
+    description = forms.CharField(max_length=2000,required=False)
+    prix = forms.DecimalField(decimal_places=2,required=True)
+    image = forms.ImageField(allow_empty_file=True,required=False)

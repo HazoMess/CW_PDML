@@ -1,8 +1,10 @@
 from django.shortcuts import render
 from django.http import HttpResponse, HttpResponseRedirect
 from django.contrib.auth.models import User
-from marketplace.forms import Sign_in, Login
-from django.contrib.auth import authenticate, login
+from marketplace.forms import Sign_in, Login, addannonce
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
+from .models import Membre,Annonce
 # Create your views here.
 
 def accueil(request):
@@ -20,15 +22,16 @@ def afficher_annonce(request):
     return HttpResponse(message)
 
 def login_form(request):
-    form = Login() #création d'un formulaire pour se connecter
-    erreur = False #Lorsque les identifiants sont erronés
+    logout(request)
+    form = Login() # création d'un formulaire pour se connecter
+    erreur = False # erreur lorsque les identifiants sont erronés
     if request.method == 'POST':
         # on récupère les informations envoyées via le formulaire
         username = request.POST.get('username')
         password = request.POST.get('password')
         user = authenticate(request,username=username,password=password)
         if user is not None:
-            login(request,user)
+            login(request,user) # l'utilisateur est connecté et sa session va rester ouverte lorsqu'il va changer de page
             return HttpResponseRedirect('/marketplace/')
         else:
             erreur = True
@@ -44,6 +47,7 @@ def sign_in_form(request):
         nom = request.POST.get("nom")
         prenom = request.POST.get("prenom")
         email = request.POST.get("email")
+        numero = request.POST.get("numero")
         mdp = request.POST.get("mot_de_passe")
         confirm_mdp = request.POST.get("confirmez_mot_de_passe")
         # on crée un nom d'utilisateur
@@ -56,8 +60,29 @@ def sign_in_form(request):
         else:
             if mdp == confirm_mdp:
                 user = User.objects.create_user(username=username, email=email,password=mdp)
+                Membre.objects.create(nom=nom,prenom=prenom,numero=numero,mail_contact=email)
                 return HttpResponseRedirect("/login/",preserve_request=False)
             else:
                 erreur_mdp = True
                 return render(request,'marketplace/sign_in.html', {'form' : form, 'erreur_mdp' : erreur_mdp})
     return render(request,'marketplace/sign_in.html', {'form' : form, 'erreur_mdp' : erreur_mdp})
+
+def ajouter(request):
+    if request.method == 'POST':
+        if request.user.is_authenticated:
+            identite = request.user.username.split("_")
+            vendeur = Membre.objects.get(prenom=identite[0],nom=identite[1])
+        else:
+            # Gérer le cas où le Membre n'existe pas
+            return render(request, 'marketplace/new_ad.html', {
+                'form': addannonce(), 
+                'error': True
+            })
+        form = addannonce(request.POST,request.FILES) 
+        carac = request.POST
+        print(carac)
+        produit = Annonce(nom=carac['nom'],description=carac['description'],prix=carac['prix'],image=carac['image'],vendeur=vendeur)
+        produit.save()
+    else:
+        form = addannonce()
+    return render(request,'marketplace/new_ad.html',{'form':form,'error':False})
