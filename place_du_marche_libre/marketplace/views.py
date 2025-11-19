@@ -1,3 +1,10 @@
+<<<<<<< place_du_marche_libre/marketplace/views.py
+from django.shortcuts import render, get_object_or_404
+from django.http import HttpResponse
+from .models import Annonce
+from . import models
+from django.template import loader
+=======
 from django.shortcuts import render, get_object_or_404, redirect
 from django.shortcuts import render
 from django.http import HttpResponse, HttpResponseRedirect
@@ -6,10 +13,11 @@ from marketplace.forms import Sign_in, Login, AddAnnonce
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from .models import Membre,Annonce
+>>>>>>> place_du_marche_libre/marketplace/views.py
 # Create your views here.
 
 def accueil(request):
-    message = "Ceci est la page d'accueil"
+    message="Page de bienvenue"
     return HttpResponse(message)
 
 def liste_annonce(request):
@@ -20,12 +28,14 @@ def liste_annonce(request):
     return render(request, 'annonces/liste_annonce.html', context)
 
 def afficher_annonce(request, annonce_id):
+<<<<<<< place_du_marche_libre/marketplace/views.py
+    #On affiche les informations d'une annonce
     # On récupère l'annonce correspondant à l'ID, sinon on renvoie une erreur 404
     annonce = get_object_or_404(Annonce, id=annonce_id)
     context = {
         'annonce': annonce,
     }
-    return render(request, 'annonces/affiche_annonce.html', context)
+    return render(request, 'index.html',context)
 
 def login_form(request):
     logout(request)
