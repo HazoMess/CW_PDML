@@ -5,12 +5,7 @@ class Membre(models.Model):     # Classe des membres vendeurs
   prenom = models.CharField(max_length=50)
   numero = models.IntegerField(blank=True) # Numéro de téléphone optionnel
   mail_contact = models.EmailField() # Email de contact (pas forcément unique)
-  
-class Login(models.Model):    # Classe de connexion
-  mail = models.EmailField(unique=True)
-  mdp = models.CharField(max_length=50)
-  membre = models.OneToOneField(Membre, related_name='login_info', on_delete=models.CASCADE) # Relation un-à-un avec Membre
-  
+
 class Annonce(models.Model):    # Classe des annonces
   nom = models.CharField(max_length=50)
   description = models.CharField(max_length=2000)
