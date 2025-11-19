@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from django.shortcuts import render
 from django.http import HttpResponse, HttpResponseRedirect
 from django.contrib.auth.models import User
-from marketplace.forms import Sign_in, Login, addannonce
+from marketplace.forms import Sign_in, Login, AddAnnonce
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from .models import Membre,Annonce
@@ -81,14 +81,14 @@ def ajouter(request):
         else:
             # Gérer le cas où le Membre n'existe pas
             return render(request, 'marketplace/new_ad.html', {
-                'form': addannonce(), 
+                'form': AddAnnonce(), 
                 'error': True
             })
-        form = addannonce(request.POST,request.FILES) 
+        form = AddAnnonce(request.POST,request.FILES) 
         carac = request.POST
         print(carac)
         produit = Annonce(nom=carac['nom'],description=carac['description'],prix=carac['prix'],image=carac['image'],vendeur=vendeur)
         produit.save()
     else:
-        form = addannonce()
+        form = AddAnnonce()
     return render(request,'marketplace/new_ad.html',{'form':form,'error':False})
