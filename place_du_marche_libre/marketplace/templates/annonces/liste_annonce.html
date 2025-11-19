@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+    
+
     <meta charset="UTF-8">
     <title>Liste des annonces</title>
     <style>
@@ -37,8 +39,10 @@
         <div class="annonce-card">
 
             {% if annonce.image %}
-                <img src="{{ annonce.image.url }}" alt="{{ annonce.nom }}">
+                <!-- Affiche l'image uploadée dans ImageField -->
+                <img src="/marketplace{{ annonce.image.url }}" alt="{{ annonce.nom }}">
             {% else %}
+                <!-- Image par défaut si aucune image n'est renseignée -->
                 <img src="{% static 'no-image.png' %}" alt="Pas d'image">
             {% endif %}
 

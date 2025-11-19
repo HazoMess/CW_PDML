@@ -1,4 +1,4 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.shortcuts import render
 from django.http import HttpResponse, HttpResponseRedirect
 from django.contrib.auth.models import User
@@ -77,18 +77,18 @@ def ajouter(request):
     if request.method == 'POST':
         if request.user.is_authenticated:
             identite = request.user.username.split("_")
-            vendeur = Membre.objects.get(prenom=identite[0],nom=identite[1])
+            vendeur = Membre.objects.get(prenom=identite[0], nom=identite[1])
         else:
-            # Gérer le cas où le Membre n'existe pas
-            return render(request, 'marketplace/new_ad.html', {
-                'form': AddAnnonce(), 
-                'error': True
-            })
-        form = AddAnnonce(request.POST,request.FILES) 
-        carac = request.POST
-        print(carac)
-        produit = Annonce(nom=carac['nom'],description=carac['description'],prix=carac['prix'],image=carac['image'],vendeur=vendeur)
-        produit.save()
+            return render(request, 'marketplace/new_ad.html', {'form': AddAnnonce(), 'error': True})
+
+        # ⚡ Important : passer request.FILES pour l'image
+        form = AddAnnonce(request.POST, request.FILES)
+        if form.is_valid():
+            produit = form.save(commit=False)  # ne sauvegarde pas encore
+            produit.vendeur = vendeur
+            produit.save()                     # sauvegarde et stocke automatiquement l'image
+            return redirect('/marketplace/ad/')
     else:
         form = AddAnnonce()
-    return render(request,'marketplace/new_ad.html',{'form':form,'error':False})
+
+    return render(request, 'marketplace/new_ad.html', {'form': form, 'error': False})
