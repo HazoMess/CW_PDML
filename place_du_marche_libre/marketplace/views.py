@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from django.shortcuts import render
 from django.http import HttpResponse, HttpResponseRedirect
 from django.contrib.auth.models import User
-from marketplace.forms import Sign_in, Login, addannonce
+from marketplace.forms import Sign_in, Login, AddAnnonce, Search    
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from .models import Membre,Annonce
@@ -12,12 +12,26 @@ def accueil(request):
     message = "Ceci est la page d'accueil"
     return HttpResponse(message)
 
-def liste_annonce(request):
-    annonces = Annonce.objects.filter(fini=False).order_by('-date_publication')  # récupère les annonces non terminées
+def annonces(request):
+    search_bar = Search() # création d'un formulaire de recherche
+    
+    if request.method == 'POST': # si le formulaire a été soumis
+        query = request.POST.get('query') # on récupère la requête de recherche
+        tri = request.POST.get('tri') # on récupère le type de tri sélectionné
+        if tri == 'prix_croissant':  # si le tri par prix croissant est coché
+                annonces = Annonce.objects.filter(nom__icontains=query, fini=False).order_by('prix')
+        elif tri == 'date_croissante':  # si le tri par date croissante est coché
+                annonces = Annonce.objects.filter(nom__icontains=query, fini=False).order_by('date_publication')
+        else : 
+            annonces = Annonce.objects.filter(nom__icontains=query, fini=False)  # récupère les annonces non terminées correspondant à la requête
+    
+    else : 
+        annonces = Annonce.objects.filter(fini=False)  # récupère les annonces non terminées
+        
     context = {
-        'annonces': annonces,
-    }
-    return render(request, 'annonces/liste_annonce.html', context)
+            'annonces': annonces, 'search_bar': search_bar
+     } 
+    return render(request, 'annonces/liste_annonce.html', context) 
 
 def afficher_annonce(request, annonce_id):
     # On récupère l'annonce correspondant à l'ID, sinon on renvoie une erreur 404
@@ -81,14 +95,22 @@ def ajouter(request):
         else:
             # Gérer le cas où le Membre n'existe pas
             return render(request, 'marketplace/new_ad.html', {
-                'form': addannonce(), 
+                'form': AddAnnonce(), 
                 'error': True
             })
-        form = addannonce(request.POST,request.FILES) 
+        form = AddAnnonce(request.POST,request.FILES) 
         carac = request.POST
         print(carac)
         produit = Annonce(nom=carac['nom'],description=carac['description'],prix=carac['prix'],image=carac['image'],vendeur=vendeur)
         produit.save()
     else:
-        form = addannonce()
+        form = AddAnnonce()
     return render(request,'marketplace/new_ad.html',{'form':form,'error':False})
+
+def search(request):
+    search_bar = Search()
+    if request.method == 'POST':
+        query = request.POST.get('query')
+        
+        
+    

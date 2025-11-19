@@ -17,3 +17,15 @@ class AddAnnonce(forms.Form):
     description = forms.CharField(max_length=2000,required=False)
     prix = forms.DecimalField(decimal_places=2,required=True)
     image = forms.ImageField(allow_empty_file=True,required=False)
+
+class Search(forms.Form):
+    query = forms.CharField(label='Rechercher', max_length=100)
+    tri = forms.ChoiceField(
+        label='Trier par',
+        choices=[
+            ('prix_croissant', 'Prix croissant'),
+            ('date_croissante', 'Date croissante'),
+        ],
+        required=False,
+        widget=forms.RadioSelect
+    )
