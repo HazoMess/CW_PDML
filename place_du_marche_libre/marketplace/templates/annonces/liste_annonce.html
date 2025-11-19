@@ -62,7 +62,7 @@
                         {% for annonce in annonces %}
                         <div class="col-lg-4 mb-5">
                             <div class="card h-100 shadow border-0">
-                                <img class="card-img-top" src="https://dummyimage.com/600x350/6c757d/343a40" alt="..."  />
+                                <img class="card-img-top" src="/marketplace{{ annonce.image.url }}" alt="{{ annonce.nom }}"/>
                                 <div class="card-body p-4">
                                     <div class="badge bg-primary bg-gradient rounded-pill mb-2">
                                         {{ annonce.fini }}
