@@ -1,18 +1,31 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import HttpResponse, HttpResponseRedirect
 from django.contrib.auth.models import User
-from marketplace.forms import Sign_in, Login, AddAnnonce
+from marketplace.forms import Sign_in, Login, AddAnnonce, Search, FavorisForm
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
-from .models import Membre,Annonce
-from django.contrib import messages
+from .models import Membre,Annonce, Favoris
 
 def accueil(request):
     message = "Ceci est la page d'accueil"
     return HttpResponse(message)
 
-def liste_annonce(request):
-    annonces = Annonce.objects.filter(fini=False).order_by('-date_publication')  # récupère les annonces non terminées
+def annonces(request):
+    search_bar = Search() # création d'un formulaire de recherche
+    
+    if request.method == 'POST': # si le formulaire a été soumis
+        query = request.POST.get('query') # on récupère la requête de recherche
+        tri = request.POST.get('tri') # on récupère le type de tri sélectionné
+        if tri == 'prix_croissant':  # si le tri par prix croissant est coché
+                annonces = Annonce.objects.filter(nom__icontains=query, fini=False).order_by('prix')
+        elif tri == 'date_croissante':  # si le tri par date croissante est coché
+                annonces = Annonce.objects.filter(nom__icontains=query, fini=False).order_by('date_publication')
+        else : 
+            annonces = Annonce.objects.filter(nom__icontains=query, fini=False)  # récupère les annonces non terminées correspondant à la requête
+    
+    else : 
+        annonces = Annonce.objects.filter(fini=False)  # récupère les annonces non terminées
+        
     context = {
         'annonces': annonces
     }
@@ -20,9 +33,17 @@ def liste_annonce(request):
 
 def afficher_annonce(request, annonce_id):
     # On récupère l'annonce correspondant à l'ID, sinon on renvoie une erreur 404
+    fav = FavorisForm() # création d'un formulaire pour ajouter/retirer des favoris
+    if request.method == 'POST': # si le formulaire a été soumis
+        choix = request.POST.get('favoris') # on récupère le choix de l'utilisateur (ajouter ou retirer des favoris)
+        if choix == 'ajouter' : 
+            Favoris.objects.create(membre=request.user.membre, annonce=get_object_or_404(Annonce, id=annonce_id))
+        elif choix == 'retirer' :
+            Favoris.objects.filter(membre=request.user.membre, annonce=get_object_or_404(Annonce, id=annonce_id)).delete()
+            
     annonce = get_object_or_404(Annonce, id=annonce_id)
     context = {
-        'annonce': annonce,
+            'annonce': annonce, 'fav': fav,
     }
     return render(request, 'marketplace/affiche_annonce.html', context)
 
@@ -97,6 +118,11 @@ def ajouter_annonce(request):
             return redirect('/marketplace/ad/' + id + '/')
     return render(request,'marketplace/new_ad.html',{'form':form,'error':False})
 
+def search(request):
+    search_bar = Search()
+    if request.method == 'POST':
+        query = request.POST.get('query')
+        
 def terminer(request, annonce_id):
     if request.method == 'POST':
         annonce = get_object_or_404(Annonce, id=annonce_id)

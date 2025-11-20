@@ -29,6 +29,12 @@
     </style>
 </head>
 <body>
+    <form action="" method="post" novalidate>
+    {% csrf_token %}
+    {{ search_bar }}
+    <br>
+    <input type="submit" value="Rechercher">
+    </form>
 
     <h1>Liste des annonces</h1>
 

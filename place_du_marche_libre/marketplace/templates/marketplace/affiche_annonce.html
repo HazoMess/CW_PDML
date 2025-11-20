@@ -38,6 +38,7 @@
     </style>
 </head>
 <body>
+
     <div class="annonce-detail">
         <h1>{{ annonce.nom }}</h1>
         
@@ -62,6 +63,12 @@
         
         <p>Publié le : {{ annonce.date_publication|date:"d/m/Y H:i" }}</p>
         <p>Statut : {% if annonce.fini %}Terminé{% else %}En cours{% endif %}</p>
+    <form action="" method="post" novalidate>
+    {% csrf_token %}
+    {{ fav }}
+    <br>
+    <button type="submit">Mettre à jour</button>
+    </form>
     </div>
 </body>
 </html>
