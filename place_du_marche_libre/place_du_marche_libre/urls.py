@@ -18,13 +18,17 @@ from django.contrib import admin
 from django.urls import path,include
 from django.conf import settings
 from marketplace import views
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('marketplace/',include('marketplace.urls')),
-    path('sign_in/',views.sign_in_form),
-    path('login/',views.login_form),
     path('',views.accueil),
+    path('sign_in/',views.sign_in_form,name='sign_in_form'),
+    path('login/',views.login_form,name='login_form'),
+    path('profil/',views.profil),
+    path('profil/terminer/<int:annonce_id>/',views.terminer),
+    path('profil/deconnexion',views.deconnexion),
 ]
 
 if settings.DEBUG:
@@ -32,3 +36,4 @@ if settings.DEBUG:
     urlpatterns = [
         path('__debug__/', include(debug_toolbar.urls)),
     ] + urlpatterns
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
