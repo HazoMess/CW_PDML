@@ -1,6 +1,8 @@
-
 Place du marché libre :
-Un site qui permet d'acheter, de vendre des produits pour les élèves de CentraleSupélec.
+Un site qui permet d'acheter et de vendre des produits pour les élèves de CentraleSupélec.
+
+Modules :
+pip permet d'installer tous les modules nécessaires.
 
 Modules nécessaires pour exécuter le projet :
 django
