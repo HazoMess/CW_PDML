@@ -36,10 +36,10 @@
         {% for annonce in annonces %}
         <div class="annonce-card">
 
-            {% if annonce.image %}
-                <img src="{{ annonce.image.url }}" alt="{{ annonce.nom }}">
+            {% if annonce.image and annonce.image.name %}
+            <img src="{{ annonce.image.url }}" alt="{{ annonce.nom }}">
             {% else %}
-                <img src="{% static 'no-image.png' %}" alt="Pas d'image">
+            <img src="{% static 'marketplace/no-image.jpg' %}" alt="Pas d'image">
             {% endif %}
 
             <h3>{{ annonce.nom }}</h3>

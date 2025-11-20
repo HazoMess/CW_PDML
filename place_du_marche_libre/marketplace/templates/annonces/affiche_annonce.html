@@ -41,10 +41,10 @@
     <div class="annonce-detail">
         <h1>{{ annonce.nom }}</h1>
         
-        {% if annonce.image %}
+        {% if annonce.image and annonce.image.name %}
         <img src="{{ annonce.image.url }}" alt="{{ annonce.nom }}">
         {% else %}
-        <img src="{% static 'no-image.png' %}" alt="Pas d'image">
+        <img src="{% static 'marketplace/no-image.jpg' %}" alt="Pas d'image">
         {% endif %}
         
         <p class="prix">{{ annonce.prix }} €</p>
