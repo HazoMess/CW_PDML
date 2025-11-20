@@ -40,7 +40,7 @@ pip install coverage
 - Réimplémentation des templates html en accord avec le thème.
 
 ## Auteurs et Remerciements
-###Auteurs
+### Auteurs
 - Elias Khoulalene
 - Hazem Messadek
 - Heider Osman
@@ -48,6 +48,6 @@ pip install coverage
 - Samy Zernouh
 - Yann Lamara
 
-###Remerciements
+### Remerciements
 - CentraleSupélec pour avoir organisé les Coding Weeks
 - Aux encadrants pour nous avoir aidés tout au long du projet
