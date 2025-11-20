@@ -56,7 +56,7 @@ urlpatterns = [
     path('login/',views.login_form,name='login_form'),
     path('profil/',views.profil),
     path('profil/terminer/<int:annonce_id>/',views.terminer),
-    path('profil/deconnexion',views.deconnexion),
+    path('profil/deconnexion/',views.deconnexion),
 ]
 
 if settings.DEBUG:
