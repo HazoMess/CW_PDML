@@ -1,19 +1,102 @@
+{% load static %}
 <!DOCTYPE html>
+<html lang="fr">
 <head>
-    <title>Inscription</title>
-    Inscription
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, shrink-to-fit=no">
+    <title>Inscription — PDML</title>
+
+    <!-- Bootstrap icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- CSS du thème (même que la page de listing) -->
+    <link href="{% static 'marketplace/css/styles.css' %}" rel="stylesheet">
 </head>
-<body>
-    <form action="" method="post" novalidate>
-    {% csrf_token %}
-    {{ form }}
-    {% if erreur_mdp %}
-    ❌ Les mots de passe ne correspondent pas ❌
-    {% endif %}
-    {% if erreur_login is not None %}
-    ❌ Le nom d'utilisateur {{ erreur_login }} est déjà pris ❌
-    {%endif%}
-    <br>
-    <input type="submit" value="Envoyer">
-    </form>
+
+<body class="d-flex flex-column h-100">
+
+<main class="flex-shrink-0">
+
+    <!-- NAVBAR (identique aux autres pages) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container px-5">
+            <a class="navbar-brand" href="http://127.0.0.1:8000/marketplace/ad/">
+                Place du marché libre - CentraleSupelec
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- SECTION INSCRIPTION -->
+    <section class="py-5 bg-light">
+        <div class="container px-5 my-5">
+
+            <div class="row gx-5 justify-content-center">
+                <div class="col-lg-5">
+
+                    <div class="card shadow border-0">
+                        <div class="card-body p-4">
+
+                            <h3 class="text-center mb-4 fw-bolder">Créer un compte</h3>
+
+                            <form action="" method="post" novalidate>
+                                {% csrf_token %}
+
+                                <!-- Formulaire Django -->
+                                <div class="mb-3">
+                                    {{ form.as_p }}
+                                </div>
+
+                                <!-- Message : mots de passe ne correspondent pas -->
+                                {% if erreur_mdp %}
+                                <div class="alert alert-danger text-center" role="alert">
+                                    ❌ Les mots de passe ne correspondent pas ❌
+                                </div>
+                                {% endif %}
+
+                                <!-- Message : identifiant déjà pris -->
+                                {% if erreur_login %}
+                                <div class="alert alert-warning text-center" role="alert">
+                                    ❌ Le nom d'utilisateur <strong>{{ erreur_login }}</strong> est déjà pris ❌
+                                </div>
+                                {% endif %}
+
+                                <div class="d-grid mt-3">
+                                    <button class="btn btn-success" type="submit">
+                                        <i class="bi bi-person-plus-fill me-2"></i>S'inscrire
+                                    </button>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-dark py-4 mt-auto">
+    <div class="container px-5">
+        <div class="row align-items-center justify-content-between flex-column flex-sm-row">
+            <div class="col-auto">
+                <div class="small m-0 text-white">Akhyweb © 2025</div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
+</html>
