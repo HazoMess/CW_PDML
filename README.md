@@ -1,8 +1,20 @@
 
 Place du marché libre :
-Un site qui permet d'acheter, de vendre des produits auprès de particuliers.
+Un site qui permet d'acheter, de vendre des produits pour les élèves de CentraleSupélec.
+
+Modules nécessaires pour exécuter le projet :
+django
+django-debug-toolbar
+pillow
+
+Modules nécessaires pour exécuter les tests :
+pytest
+coverage
 
 Changelog :
 Version 1.1 :
-Les utilisateurs créent un compte.
-Les acheteurs et les vendeurs consultent et postent des annonces respectivement.
+Les utilisateurs peuvent créer un compte.
+Les utilisateurs peuvent se connecter.
+Les acheteurs peuvent consulter des annonces.
+Les vendeurs peuvent créer des annonces et les supprimer.
+Les vendeurs peuvent ajouter des images à leurs annonces.
