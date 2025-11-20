@@ -110,6 +110,21 @@
                         </div>
                         {% endif %}
                     </div>
+                    <p></p>
+                    <div class="row justify-content-center">
+                    <div class="card shadow-sm" style="max-width: 500px;">
+                                <div class="card-body p-4">
+                                <div class="d-flex justify-content-center">
+                                <form action="" method="post" novalidate class="">
+                                {% csrf_token %}
+                                {{ fav.as_p }}
+                                <br>
+                                <input type="submit" value="Mettre à jour" class="btn btn-primary btn-lg">
+                                </form>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
                 </div>
             </section>
             <!-- Testimonial section-->
@@ -138,13 +153,6 @@
             <div class="container px-5">
                 <div class="row align-items-center justify-content-between flex-column flex-sm-row">
                     <div class="col-auto"><div class="small m-0 text-white">Akhyweb &copy; 2025</div></div>
-                    <div class="col-auto">
-                        <a class="link-light small" href="#!">Privacy</a>
-                        <span class="text-white mx-1">&middot;</span>
-                        <a class="link-light small" href="#!">Terms</a>
-                        <span class="text-white mx-1">&middot;</span>
-                        <a class="link-light small" href="#!">Contact</a>
-                    </div>
                 </div>
             </div>
         </footer>
