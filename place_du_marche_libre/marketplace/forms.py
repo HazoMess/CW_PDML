@@ -1,6 +1,7 @@
 from django import forms
 
 class Sign_in(forms.Form):
+    username = forms.CharField(max_length = 50)
     nom = forms.CharField(max_length=50)
     prenom = forms.CharField(max_length=50)
     numero = forms.IntegerField(required=False)
@@ -24,7 +25,9 @@ class Search(forms.Form):
         label='Trier par',
         choices=[
             ('prix_croissant', 'Prix croissant'),
-            ('date_croissante', 'Date croissante'),
+            ('prix_decroissant', 'Prix décroissant'),
+            ('date_croissante', 'Le plus récent'),
+            ('date_decroissante','Le plus ancien'),
         ],
         required=False,
         widget=forms.RadioSelect

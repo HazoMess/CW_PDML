@@ -1,6 +1,7 @@
 from django.db import models
   
 class Membre(models.Model):     # Classe des membres vendeurs 
+  username = models.CharField(max_length=50,null=True)
   nom = models.CharField(max_length=50)
   prenom = models.CharField(max_length=50)
   numero = models.IntegerField(blank=True,null=True) # Numéro de téléphone optionnel

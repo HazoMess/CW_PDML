@@ -63,12 +63,14 @@
         
         <p>Publié le : {{ annonce.date_publication|date:"d/m/Y H:i" }}</p>
         <p>Statut : {% if annonce.fini %}Terminé{% else %}En cours{% endif %}</p>
+    {% if connexion %}
     <form action="" method="post" novalidate>
     {% csrf_token %}
     {{ fav }}
     <br>
     <button type="submit">Mettre à jour</button>
     </form>
+    {%endif%}
     </div>
 </body>
 </html>
