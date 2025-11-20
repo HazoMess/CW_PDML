@@ -11,11 +11,11 @@ from django.contrib.auth import get_user
 class UsersTest(TestCase):
     def test_sign_in_get(self):
         response = self.client.get(reverse('sign_in_form'))
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, 200) #status_code 200 = OK la requête a été traité avec succès
         self.assertContains(response, "<form")  # Vérifie que le formulaire Sign_in est présent
     
     def test_sign_in_post(self):
-        response = self.client.post(reverse('sign_in_form'),{'nom':'test','prenom':'test','numero':10,'mdp':'test','confirm_mdp':'test','email':'test@test.fr'})
+        response = self.client.post(reverse('sign_in_form'),{'nom':'test','prenom':'test','numero':10,"mot_de_passe":'test',"confirmez_mot_de_passe":'test','email':'test@test.fr'})
         self.assertEqual(response.status_code, 302) # Vérifie qu'il y a redirection
         self.assertEqual(User.objects.count(), 1)
         user = User.objects.first()
@@ -46,7 +46,7 @@ class MarketplaceTest(TestCase):
             'prix': 1,
         }
         response = self.client.post(reverse('ajouter_annonce'), annonce_details)
-        self.assertEqual(response.status_code, 200) #status_code 200 = OK la requête a été traité avec succès
+        self.assertEqual(response.status_code, 302)
         self.assertEqual(Annonce.objects.count(), 1)
         annonce = Annonce.objects.first()
         self.assertEqual(annonce.nom, 'test')
