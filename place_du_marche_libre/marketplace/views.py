@@ -128,7 +128,7 @@ def profil(request):
         }
         return render(request, 'marketplace/profil.html', context)
     else:
-        return redirect('login/')
+        return redirect('/login/')
 
 def deconnexion(request):
     logout(request)

@@ -104,7 +104,7 @@
                                             <a href="../marketplace/ad/{{ annonce.id }}/" class="btn btn-outline-primary btn-sm">
                                                 Voir détails
                                             </a>
-                                            {% for annonce in liste %}
+                                            
                                             <form method="post"action="./terminer/{{annonce.id}}/" class="d-inline">
                                                 {% csrf_token %}
                                                 <button type="submit" class="btn btn-outline-warning btn-sm w-100">
@@ -112,9 +112,7 @@
                                                 </button>
 
                                             </form>
-                                            {% empty %}
-                                            <span class="badge bg-success">Déjà terminée</span>
-                                            {% endfor %}
+                                            
                                             
                                         </div>
                                     </div>
