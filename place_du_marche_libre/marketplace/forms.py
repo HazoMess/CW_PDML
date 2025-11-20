@@ -2,6 +2,7 @@ from django import forms
 from .models import Annonce
 
 class Sign_in(forms.Form):
+    username = forms.CharField(max_length=50)
     nom = forms.CharField(max_length=50)
     prenom = forms.CharField(max_length=50)
     numero = forms.IntegerField(required=False)
