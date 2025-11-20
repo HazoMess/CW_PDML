@@ -16,6 +16,10 @@ coverage
 ## Installation :
 ```bash
 pip install django
+pip install django-debug-toolbar
+pip install pillow
+pip install pytest
+pip install coverage
 ```
 
 ## Changelog :
