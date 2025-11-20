@@ -17,3 +17,26 @@ class AddAnnonce(forms.ModelForm):
     class Meta :
         model = Annonce
         fields=['nom','description','prix','image']
+        
+class Search(forms.Form):
+    query = forms.CharField(label='Rechercher', max_length=100)
+    tri = forms.ChoiceField(
+        label='Trier par',
+        choices=[
+            ('prix_croissant', 'Prix croissant'),
+            ('prix_decroissant', 'Prix décroissant'),
+            ('date_croissante', 'Le plus récent'),
+            ('date_decroissante','Le plus ancien'),
+        ],
+        required=False,
+        widget=forms.RadioSelect
+    )
+    
+class FavorisForm(forms.Form):
+    favoris = forms.ChoiceField(
+        label = 'Favoris',
+        choices = [ ('ajouter', 'Ajouter aux favoris'), 
+                   ('retirer', 'Retirer des favoris'), ],
+        required = False,
+        widget = forms.RadioSelect
+    )

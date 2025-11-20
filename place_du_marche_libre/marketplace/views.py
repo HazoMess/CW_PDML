@@ -6,7 +6,8 @@ from django.contrib.auth.models import User
 from marketplace.forms import Sign_in, Login, AddAnnonce
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
-from .models import Membre,Annonce
+from django.contrib import messages
+from .models import Membre,Annonce,Favoris
 # Create your views here.
 
 def accueil(request):
@@ -93,3 +94,35 @@ def ajouter(request):
         form = AddAnnonce()
 
     return render(request, 'marketplace/Ajout_annonce.html', {'form': form, 'error': False})
+
+def terminer(request, annonce_id):
+    if request.method == 'POST':
+        annonce = get_object_or_404(Annonce, id=annonce_id)
+        # Vérifier que l'utilisateur est le propriétaire
+        if annonce.vendeur.mail_contact == request.user.email:
+            annonce.fini = True
+            annonce.save()
+            # Message de succès
+            messages.success(request, "L'annonce a été marquée comme terminée !")
+    return redirect('../../../profil')  # Redirige vers la page profil
+
+def profil(request):
+    if request.user.is_authenticated:
+        # Essayer de récupérer le membre associé à l'utilisateur
+        membre = Membre.objects.get(username=request.user.username)
+        
+        # Récupérer les annonces du membre
+        liste = Annonce.objects.filter(vendeur=membre).order_by('-date_publication')
+        favoris = Favoris.objects.filter(membre=membre)
+        context = {
+            'liste': liste,
+            'membre': membre,  # Ajouter le membre au contexte
+            'liste_favoris': favoris
+        }
+        return render(request, 'marketplace/profil.html', context)
+    else:
+        return redirect('/login/')
+
+def deconnexion(request):
+    logout(request)
+    return HttpResponseRedirect('../../login')
