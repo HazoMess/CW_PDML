@@ -175,7 +175,7 @@
                                             <a href="../marketplace/ad/{{ favoris.annonce.id }}/" class="btn btn-outline-primary btn-sm">
                                                 Voir détails
                                             </a>
-                                            {% if not annonce.fini %}
+                                            {% if not favoris.annonce.fini %}
                                             <form method="post"action="./terminer/{{annonce.id}}/" class="d-inline">
                                                 {% csrf_token %}
                                                 <button type="submit" class="btn btn-outline-warning btn-sm w-100">
