@@ -10,14 +10,14 @@ from .models import Membre,Annonce
 # Create your views here.
 
 def accueil(request):
-    return render(request, "annonces/page_accueil.html")
+    return render(request, "marketplace/page_accueil.html")
 
 def liste_annonce(request):
     annonces = Annonce.objects.filter(fini=False).order_by('-date_publication')  # récupère les annonces non terminées
     context = {
         'annonces': annonces,
     }
-    return render(request, 'annonces/liste_annonce.html', context)
+    return render(request, 'marketplace/liste_annonce.html', context)
 
 def afficher_annonce(request, annonce_id):
     #On affiche les informations d'une annonce
@@ -42,8 +42,8 @@ def login_form(request):
             return HttpResponseRedirect('/marketplace/ad/')
         else:
             erreur = "Mauvais identifiant ou mot de passe"
-            return render(request,'annonces/login.html', {'form' : form, 'error' : erreur})
-    return render(request,'annonces/login.html', {'form' : form, 'error' : erreur})
+            return render(request,'marketplace/login.html', {'form' : form, 'error' : erreur})
+    return render(request,'marketplace/login.html', {'form' : form, 'error' : erreur})
 
 def sign_in_form(request):
     form = Sign_in() #création d'un formulaire pour se créer un compte
@@ -63,7 +63,7 @@ def sign_in_form(request):
         user = User.objects.filter(username=username)
         if user:
             erreur_login = username
-            return render(request,'annonces/sign_in.html', {'form' : form, 'erreur_mdp' : erreur_mdp, 'erreur_login' : erreur_login})
+            return render(request,'marketplace/sign_in.html', {'form' : form, 'erreur_mdp' : erreur_mdp, 'erreur_login' : erreur_login})
         else:
             if mdp == confirm_mdp:
                 user = User.objects.create_user(username=username, email=email,password=mdp)
@@ -71,8 +71,8 @@ def sign_in_form(request):
                 return HttpResponseRedirect("/login/",preserve_request=False)
             else:
                 erreur_mdp = True
-                return render(request,'annonces/sign_in.html', {'form' : form, 'erreur_mdp' : erreur_mdp})
-    return render(request,'annonces/sign_in.html', {'form' : form, 'erreur_mdp' : erreur_mdp})
+                return render(request,'marketplace/sign_in.html', {'form' : form, 'erreur_mdp' : erreur_mdp})
+    return render(request,'marketplace/sign_in.html', {'form' : form, 'erreur_mdp' : erreur_mdp})
 
 def ajouter(request):
     if request.method == 'POST':
@@ -80,7 +80,7 @@ def ajouter(request):
             identite = request.user.username.split("_")
             vendeur = Membre.objects.get(prenom=identite[0], nom=identite[1])
         else:
-            return render(request, 'annonces/Ajout_annonce.html', {'form': AddAnnonce(), 'error': True})
+            return render(request, 'marketplace/Ajout_annonce.html', {'form': AddAnnonce(), 'error': True})
 
         # ⚡ Important : passer request.FILES pour l'image
         form = AddAnnonce(request.POST, request.FILES)
@@ -92,4 +92,4 @@ def ajouter(request):
     else:
         form = AddAnnonce()
 
-    return render(request, 'annonces/Ajout_annonce.html', {'form': form, 'error': False})
+    return render(request, 'marketplace/Ajout_annonce.html', {'form': form, 'error': False})
