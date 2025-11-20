@@ -117,11 +117,6 @@ def ajouter_annonce(request):
             id = str(produit.id)
             return redirect('/marketplace/ad/' + id + '/')
     return render(request,'marketplace/new_ad.html',{'form':form,'error':False})
-
-def search(request):
-    search_bar = Search()
-    if request.method == 'POST':
-        query = request.POST.get('query')
         
 def terminer(request, annonce_id):
     if request.method == 'POST':
