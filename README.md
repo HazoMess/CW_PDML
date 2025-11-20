@@ -5,7 +5,7 @@ Un site qui permet d'acheter et de vendre des produits pour les élèves de Cent
 [pip](https://pip.pypa.io/en/stable/) permet d'installer tous les modules nécessaires.
 
 ## Modules nécessaires pour exécuter le projet :
-django
+django\n
 django-debug-toolbar
 pillow
 
