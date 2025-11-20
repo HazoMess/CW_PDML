@@ -176,7 +176,7 @@
                                                 Voir détails
                                             </a>
                                             {% if not favoris.annonce.fini %}
-                                            <form method="post"action="./terminer/{{annonce.id}}/" class="d-inline">
+                                            <form method="post"action="./terminer/{{favoris.annonce.id}}/" class="d-inline">
                                                 {% csrf_token %}
                                                 <button type="submit" class="btn btn-outline-warning btn-sm w-100">
                                                     <i class="fas fa-flag-checkered"></i> Terminer l'annonce
