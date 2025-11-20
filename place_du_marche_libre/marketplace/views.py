@@ -129,8 +129,6 @@ def terminer(request, annonce_id):
         if annonce.vendeur.mail_contact == request.user.email:
             annonce.fini = True
             annonce.save()
-            # Message de succès
-            messages.success(request, "L'annonce a été marquée comme terminée !")
     return redirect('../../../profil')  # Redirige vers la page profil
 
 def profil(request):

@@ -33,8 +33,15 @@ class UsersTest(TestCase):
         user = get_user(self.client)
         self.assertEqual(user.username, 'test')
         
-    def test_profile_page(self):
-        
+    def test_profil(self):
+        User.objects.create_user(username='test', password='test')
+        Membre.objects.create(username='test',nom='test',prenom='test',mail_contact='test@test.fr')
+        self.client.login(username='test',password='test')
+        response = self.client.get(reverse('profil'))
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('liste', response.context)
+        self.assertIn('membre', response.context)
+        self.assertIn('liste_favoris', response.context)
     
 class MarketplaceTest(TestCase):
     def test_new_ad(self):
