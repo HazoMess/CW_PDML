@@ -57,9 +57,6 @@ class MarketplaceTest(TestCase):
         self.assertEqual(annonce.nom, 'test')
         self.assertEqual(annonce.vendeur, self.membre)
 
-    def test_terminer(self):
-        pass
-
     def test_profil(self):
         User.objects.create_user(username='test', password='test')
         Membre.objects.create(username='test',nom='test',prenom='test',mail_contact='test@test.fr')
