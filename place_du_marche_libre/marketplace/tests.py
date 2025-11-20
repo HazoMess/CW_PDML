@@ -32,19 +32,9 @@ class UsersTest(TestCase):
         self.assertEqual(response.status_code, 302) # Vérifie qu'il y a redirection
         user = get_user(self.client)
         self.assertEqual(user.username, 'test')
-        
-    def test_profil(self):
-        User.objects.create_user(username='test', password='test')
-        Membre.objects.create(username='test',nom='test',prenom='test',mail_contact='test@test.fr')
-        self.client.login(username='test',password='test')
-        response = self.client.get(reverse('profil'))
-        self.assertEqual(response.status_code, 200)
-        self.assertIn('liste', response.context)
-        self.assertIn('membre', response.context)
-        self.assertIn('liste_favoris', response.context)
     
 class MarketplaceTest(TestCase):
-    def test_new_ad(self):
+    def test_ajout_annnonce(self):
         # Création de l'utilisateur et du membre lié
         self.user = User.objects.create_user(username='test', password='test')
         self.membre = Membre.objects.create(username='test',nom='test', prenom='test', numero=1, mail_contact='test@test.fr')
@@ -62,6 +52,15 @@ class MarketplaceTest(TestCase):
         self.assertEqual(annonce.nom, 'test')
         self.assertEqual(annonce.vendeur, self.membre)
     
+    def test_profil(self):
+        User.objects.create_user(username='test', password='test')
+        Membre.objects.create(username='test',nom='test',prenom='test',mail_contact='test@test.fr')
+        self.client.login(username='test',password='test')
+        response = self.client.get(reverse('profil'))
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('liste', response.context)
+        self.assertIn('membre', response.context)
+        self.assertIn('liste_favoris', response.context)
 
 
 
