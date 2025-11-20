@@ -27,10 +27,10 @@
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                 <li class="nav-item me-2">
-                    <a class="btn btn-outline-light" href="#">Profil</a>
                         {% if request.user.is_authenticated %}
                         <li class="nav-item me-2">
                             <a class="btn btn-secondary disabled" href="#">Connecté</a>
+                            <a class="btn btn-outline-light" href="/profil/">Profil</a>
                         </li>
                         {% else %}
                         <li class="nav-item me-2">
@@ -58,8 +58,14 @@
                                 </div>
                             </div>
                         </div>
+                        {% if annonce.image.name %}
                         <div class="col-xl-5 col-xxl-6 d-none d-xl-block text-center"><img class="img-fluid rounded-3 my-5" src="/marketplace{{ annonce.image.url }}" alt="{{ annonce.nom }}"
                             style="width:376px; height:376px;"/></div>
+                         {%else%}
+                         <div class="col-xl-5 col-xxl-6 d-none d-xl-block text-center">
+                        <img class="img-fluid rounded-3 my-5" src="{%static 'no-image.jpg'%}" alt="{{ annonce.nom }}" style="width:376px; height:376px;"/>
+                        </div>
+                        {% endif %}
                     </div>
                 </div>
             </header>

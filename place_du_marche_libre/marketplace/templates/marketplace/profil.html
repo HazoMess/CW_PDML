@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -79,12 +80,10 @@
                                 {% endif %}
                                 
                                 <!-- Image -->
-                                {% if annonce.image %}
+                                {% if annonce.image.name %}
                                 <img src="{{ annonce.image.url }}" class="card-img-top card-img-custom" alt="{{ annonce.nom }}">
                                 {% else %}
-                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center card-img-custom">
-                                    <span class="text-muted">Aucune image</span>
-                                </div>
+                                <img class="card-img-top bg-light d-flex align-items-center justify-content-center card-img-custom" src="{%static 'no-image.jpg'%}" alt="{{ annonce.nom }}" style="width:376px; height:376px;"/>
                                 {% endif %}
                                 
                                 <div class="card-body d-flex flex-column">
@@ -153,9 +152,7 @@
                                 {% if favoris.annonce.image %}
                                 <img src="{{ favoris.annonce.image.url }}" class="card-img-top card-img-custom" alt="{{ favoris.annonce.nom }}">
                                 {% else %}
-                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center card-img-custom">
-                                    <span class="text-muted">Aucune image</span>
-                                </div>
+                                <img class="card-img-top bg-light d-flex align-items-center justify-content-center card-img-custom" src="{%static 'no-image.jpg'%}" alt="{{ annonce.nom }}" style="width:376px; height:376px;"/>
                                 {% endif %}
                                 
                                 <div class="card-body d-flex flex-column">
