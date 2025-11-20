@@ -10,8 +10,7 @@ from .models import Membre,Annonce
 # Create your views here.
 
 def accueil(request):
-    message="Page de bienvenue"
-    return HttpResponse(message)
+    return render(request, "annonces/page_accueil.html")
 
 def liste_annonce(request):
     annonces = Annonce.objects.filter(fini=False).order_by('-date_publication')  # récupère les annonces non terminées
