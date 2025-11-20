@@ -27,12 +27,15 @@ class UsersTest(TestCase):
         self.assertContains(response, "<form")  # Vérifie que le formulaire Login est présent
     
     def test_login_post(self):
-        User.objects.create_user(username='test_test', password='test')
-        response = self.client.post(reverse('login_form'),{'username':'test_test','password':'test'})
+        User.objects.create_user(username='test', password='test')
+        response = self.client.post(reverse('login_form'),{'username':'test','password':'test'})
         self.assertEqual(response.status_code, 302) # Vérifie qu'il y a redirection
         user = get_user(self.client)
-        self.assertEqual(user.username, 'test_test')
+        self.assertEqual(user.username, 'test')
         
+    def test_profile_page(self):
+        
+    
 class MarketplaceTest(TestCase):
     def test_new_ad(self):
         # Création de l'utilisateur et du membre lié
@@ -51,7 +54,7 @@ class MarketplaceTest(TestCase):
         annonce = Annonce.objects.first()
         self.assertEqual(annonce.nom, 'test')
         self.assertEqual(annonce.vendeur, self.membre)
-        
+    
 
 
 
