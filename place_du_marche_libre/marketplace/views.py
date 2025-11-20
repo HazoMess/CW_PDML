@@ -54,8 +54,25 @@ def afficher_annonce(request, annonce_id):
     context = {
             'annonce': annonce, 'fav': fav, 'connexion' : connexion
     }
-    return render(request, 'marketplace/affiche_annonce.html', context)
+    return render(request, 'index.html', context)
 
+def login_form(request):
+    erreur = False # erreur lorsque les identifiants sont erronés
+    if request.method == 'POST':
+        form = Login(request.POST)
+        # on récupère les informations envoyées via le formulaire
+        if form.is_valid():
+            data = form.cleaned_data
+            username = data['username']
+            password = data['password']
+            user = authenticate(request,username=username,password=password)
+            if user is not None:
+                login(request,user) # l'utilisateur est connecté et sa session va rester ouverte lorsqu'il va changer de page
+                return redirect('/marketplace/')
+            erreur = True
+            return render(request,'marketplace/login.html', {'form' : form, 'error' : erreur})
+    form = Login() # création d'un formulaire pour se connecter
+    return render(request,'marketplace/login.html', {'form' : form, 'error' : erreur})
 
 def sign_in_form(request):
     form = Sign_in() #création d'un formulaire pour se créer un compte
@@ -91,8 +108,7 @@ def sign_in_form(request):
 def ajouter_annonce(request):
     if request.method == 'POST':
         if request.user.is_authenticated:
-            identite = request.user.username.split("_")
-            vendeur = Membre.objects.get(prenom=identite[0], nom=identite[1])
+            vendeur = Membre.objects.get(username=request.user.username)
         else:
             return render(request, 'marketplace/Ajout_annonce.html', {'form': AddAnnonce(), 'error': True})
 
