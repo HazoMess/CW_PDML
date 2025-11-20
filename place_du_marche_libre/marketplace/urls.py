@@ -11,8 +11,6 @@ urlpatterns = [
     path('',views.accueil),
     path('ad/',views.annonces,name='liste_annonce'),
     path('ad/<int:annonce_id>/', views.afficher_annonce, name='afficher_annonce'),
-    path('ajout_annonce/',views.ajouter),
+    path('ajout_annonce/',views.ajouter_annonce,name='ajouter_annonce'),
 ]
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
