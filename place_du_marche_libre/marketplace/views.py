@@ -16,7 +16,7 @@ def liste_annonce(request):
     context = {
         'annonces': annonces
     }
-    return render(request, 'annonces/liste_annonce.html', context)
+    return render(request, 'marketplace/liste_annonce.html', context)
 
 def afficher_annonce(request, annonce_id):
     # On récupère l'annonce correspondant à l'ID, sinon on renvoie une erreur 404
@@ -24,7 +24,7 @@ def afficher_annonce(request, annonce_id):
     context = {
         'annonce': annonce,
     }
-    return render(request, 'annonces/affiche_annonce.html', context)
+    return render(request, 'marketplace/affiche_annonce.html', context)
 
 def login_form(request):
     erreur = False # erreur lorsque les identifiants sont erronés
@@ -132,7 +132,7 @@ def profil(request):
         }
         return render(request, 'marketplace/profil.html', context)
     else:
-        return redirect('login/')
+        return redirect('/login/')
 
 def deconnexion(request):
     logout(request)
