@@ -28,13 +28,18 @@
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                 <li class="nav-item me-2">
                     <a class="btn btn-outline-light" href="#">Profil</a>
-                </li>
-                <li class="nav-item me-2">
-                    <a class="btn btn-outline-light" href="http://127.0.0.1:8000/login/">Se connecter</a>
-                </li>
-                <li class="nav-item">
-                    <a class="btn btn-primary" href="http://127.0.0.1:8000/sign_in/">Créer un compte</a>
-                </li>
+                        {% if request.user.is_authenticated %}
+                        <li class="nav-item me-2">
+                            <a class="btn btn-secondary disabled" href="#">Connecté</a>
+                        </li>
+                        {% else %}
+                        <li class="nav-item me-2">
+                            <a class="btn btn-outline-light" href="http://127.0.0.1:8000/login/">Se connecter</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-primary" href="http://127.0.0.1:8000/sign_in/">Créer un compte</a>
+                        </li>
+                        {% endif %}
             </ul>
         </div>
                 </div>
@@ -62,6 +67,7 @@
             <section class="py-5" id="features">
                 <div class="container px-5 my-5">
                     <div class="row gx-5">
+                        {% if request.user.is_authenticated %}
                         <div class="col-lg-4 mb-5 mb-lg-0"><h2 class="fw-bolder mb-0">Donner une seconde vie à vos anciens outils</h2></div>
                         <div class="col-lg-8">
                             <div class="row gx-5 row-cols-1 row-cols-md-2">
@@ -87,6 +93,16 @@
                                 </div>
                             </div>
                         </div>
+                        {% else %}
+                        <div class="alert alert-warning text-center my-4 p-4 rounded shadow">
+                            <h5 class="mb-3">⚠️ Vous n'avez pas accès aux coordonnées du vendeur</h5>
+                            <p>Veuillez vous connecter pour voir les informations de contact.</p>
+                                <div class="d-flex justify-content-center gap-3 mt-3">
+                                <a href="http://127.0.0.1:8000/login/" class="btn btn-outline-primary">Se connecter</a>
+                                <a href="http://127.0.0.1:8000/sign_in/" class="btn btn-primary">Créer un compte</a>
+                                </div>
+                        </div>
+                        {% endif %}
                     </div>
                 </div>
             </section>

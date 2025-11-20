@@ -27,13 +27,18 @@
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                 <li class="nav-item me-2">
                     <a class="btn btn-outline-light" href="#">Profil</a>
-                </li>
-                <li class="nav-item me-2">
-                    <a class="btn btn-outline-light" href="http://127.0.0.1:8000/login/">Se connecter</a>
-                </li>
-                <li class="nav-item">
-                    <a class="btn btn-primary" href="http://127.0.0.1:8000/sign_in/">Créer un compte</a>
-                </li>
+                {% if request.user.is_authenticated %}
+                        <li class="nav-item me-2">
+                            <a class="btn btn-secondary disabled" href="#">Connecté</a>
+                        </li>
+                {% else %}
+                        <li class="nav-item me-2">
+                            <a class="btn btn-outline-light" href="http://127.0.0.1:8000/login/">Se connecter</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-primary" href="http://127.0.0.1:8000/sign_in/">Créer un compte</a>
+                        </li>
+                {% endif %}
             </ul>
         </div>
                 </div>
@@ -73,8 +78,12 @@
                             <div class="card h-100 shadow border-0">
                                 <img class="card-img-top" src="/marketplace{{ annonce.image.url }}" alt="{{ annonce.nom }}" style="width:376px; height:376px;"/>
                                 <div class="card-body p-4">
-                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">
-                                        {{ annonce.fini }}
+                                    <div>
+                                        {% if annonce.fini %}
+                                        <span class="badge rounded-pill bg-danger mb-2">Vendu</span>
+                                        {% else %}
+                                        <span class="badge rounded-pill bg-primary mb-2">Disponible</span>
+                                        {% endif %}
                                     </div>
 
                                     <a class="text-decoration-none link-dark stretched-link" href="{% url 'afficher_annonce' annonce_id=annonce.id %}"><h5 class="card-title mb-3">{{ annonce.nom }}</h5></a>
