@@ -30,6 +30,15 @@ pip install coverage
 - Les vendeurs peuvent créer des annonces et les supprimer.
 - Les vendeurs peuvent ajouter des images à leurs annonces.
 
+### Version 1.2 :
+- Implémentation d'une barre de recherche.
+- Un acheteur peut enregistrer dans une liste de favoris les annonces qui l'intéressent.
+- La liste de favoris apparaît sur le profil.
+
+### Version 1.3 :
+- Ajout d'un thème graphique au projet.
+- Réimplémentation des templates html en accord avec le thème.
+
 ## Auteurs et Remerciements
 ### Auteurs
 - Elias Khoulalene
