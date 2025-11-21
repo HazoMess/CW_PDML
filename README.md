@@ -42,3 +42,4 @@ pip install coverage
 ### Remerciements
 - CentraleSupélec pour avoir organisé les Coding Weeks
 - Aux encadrants pour nous avoir aidés tout au long du projet
+>>>>>>> README.md

@@ -1,6 +1,7 @@
 from django.db import models
   
 class Membre(models.Model):     # Classe des membres vendeurs 
+  username = models.CharField(max_length=50,null=True)
   nom = models.CharField(max_length=50)
   prenom = models.CharField(max_length=50)
   numero = models.IntegerField(blank=True,null=True) # Numéro de téléphone optionnel
@@ -15,4 +16,7 @@ class Annonce(models.Model):    # Classe des annonces
   fini = models.BooleanField(default=False) # Annonce en cours par défaut 
   vendeur = models.ForeignKey(Membre, on_delete=models.CASCADE) # Relation plusieurs-à-un avec Membre
 
+class Favoris(models.Model):  # Classe des favoris  
+    membre = models.ForeignKey(Membre, on_delete=models.CASCADE)  # Relation plusieurs-à-un avec Membre
+    annonce = models.ForeignKey(Annonce, on_delete=models.CASCADE)  # Relation plusieurs-à-un avec Annonce
 
