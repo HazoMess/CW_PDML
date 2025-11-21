@@ -125,15 +125,16 @@ def ajouter_annonce(request):
                 'form': form, 
                 'error': True
             })
-        form = AddAnnonce(request.POST,request.FILES)
+        # ⚡ Important : passer request.FILES pour l'image
+        form = AddAnnonce(request.POST, request.FILES)
         if form.is_valid():
-            data = form.cleaned_data
-            produit = Annonce(nom=data['nom'],description=data['description'],prix=data['prix'],image=data['image'],vendeur=vendeur)
-            produit.save()
-            id = str(produit.id)
-            return redirect('/marketplace/ad/' + id + '/')
-    return render(request,'marketplace/new_ad.html',{'form':form,'error':False})
-
+            produit = form.save(commit=False)  # ne sauvegarde pas encore
+            produit.vendeur = vendeur
+            produit.save()                     # sauvegarde et stocke automatiquement l'image
+            return redirect('/marketplace/ad/')
+    form = AddAnnonce()
+    return render(request, 'marketplace/Ajout_annonce.html', {'form': form, 'error': False})
+        
 def terminer(request, annonce_id):
     if request.method == 'POST':
         annonce = get_object_or_404(Annonce, id=annonce_id)
@@ -174,20 +175,6 @@ def profil(request):
 def deconnexion(request):
     logout(request)
     return HttpResponseRedirect('../../login')
-
-            return render(request, 'marketplace/Ajout_annonce.html', {'form': AddAnnonce(), 'error': True})
-
-        # ⚡ Important : passer request.FILES pour l'image
-        form = AddAnnonce(request.POST, request.FILES)
-        if form.is_valid():
-            produit = form.save(commit=False)  # ne sauvegarde pas encore
-            produit.vendeur = vendeur
-            produit.save()                     # sauvegarde et stocke automatiquement l'image
-            return redirect('/marketplace/ad/')
-    else:
-        form = AddAnnonce()
-
-    return render(request, 'marketplace/Ajout_annonce.html', {'form': form, 'error': False})
 
 def terminer(request, annonce_id):
     if request.method == 'POST':
