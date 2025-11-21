@@ -1,7 +1,11 @@
 from django.urls import resolve,reverse
+from django.urls import resolve,reverse
 from django.test import TestCase
 from django.http import HttpResponse, HttpRequest
 from marketplace.views import *
+from .models import Membre,Annonce
+from django.contrib.auth import get_user
+
 from .models import Membre,Annonce
 from django.contrib.auth import get_user
 

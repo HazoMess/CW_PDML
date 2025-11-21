@@ -1,6 +1,4 @@
-
 from django.shortcuts import render, get_object_or_404, redirect
-from django.shortcuts import render
 from django.http import HttpResponse, HttpResponseRedirect
 from django.contrib.auth.models import User
 from marketplace.forms import Sign_in, Login, AddAnnonce, Search, FavorisForm
@@ -60,7 +58,16 @@ def login_form(request):
     erreur = False # erreur lorsque les identifiants sont erronés
     if request.method == 'POST':
         form = Login(request.POST)
+        form = Login(request.POST)
         # on récupère les informations envoyées via le formulaire
+        if form.is_valid():
+            data = form.cleaned_data
+            username = data['username']
+            password = data['password']
+            user = authenticate(request,username=username,password=password)
+            if user is not None:
+                login(request,user) # l'utilisateur est connecté et sa session va rester ouverte lorsqu'il va changer de page
+                return redirect('/marketplace/')
         if form.is_valid():
             data = form.cleaned_data
             username = data['username']
@@ -72,6 +79,7 @@ def login_form(request):
             erreur = True
             return render(request,'marketplace/login.html', {'form' : form, 'error' : erreur})
     form = Login() # création d'un formulaire pour se connecter
+    form = Login() # création d'un formulaire pour se connecter
     return render(request,'marketplace/login.html', {'form' : form, 'error' : erreur})
 
 def sign_in_form(request):
@@ -79,6 +87,7 @@ def sign_in_form(request):
     erreur_mdp = False # erreur lorsque les mots de passe ne correspondent pas
     erreur_login = None #erreur lorsque le nom d'utilisateur existe déjà
     if request.method == "POST":
+        form = Sign_in(request.POST)
         form = Sign_in(request.POST)
         # on récupère les informations envoyées via le formulaire
         if form.is_valid():
@@ -106,10 +115,66 @@ def sign_in_form(request):
     return render(request,'marketplace/sign_in.html', {'form' : form, 'erreur_mdp' : erreur_mdp})
 
 def ajouter_annonce(request):
+    form = AddAnnonce()
     if request.method == 'POST':
         if request.user.is_authenticated:
             vendeur = Membre.objects.get(username=request.user.username)
         else:
+            # Gérer le cas où le Membre n'existe pas
+            return render(request, 'marketplace/new_ad.html', {
+                'form': form, 
+                'error': True
+            })
+        form = AddAnnonce(request.POST,request.FILES)
+        if form.is_valid():
+            data = form.cleaned_data
+            produit = Annonce(nom=data['nom'],description=data['description'],prix=data['prix'],image=data['image'],vendeur=vendeur)
+            produit.save()
+            id = str(produit.id)
+            return redirect('/marketplace/ad/' + id + '/')
+    return render(request,'marketplace/new_ad.html',{'form':form,'error':False})
+
+def terminer(request, annonce_id):
+    if request.method == 'POST':
+        annonce = get_object_or_404(Annonce, id=annonce_id)
+        # Vérifier que l'utilisateur est le propriétaire
+        if annonce.vendeur.mail_contact == request.user.email:
+            annonce.fini = True
+            annonce.save()
+            # Message de succès
+            messages.success(request, "L'annonce a été marquée comme terminée !")
+    return redirect('../../../profil')  # Redirige vers la page profil
+
+def profil(request):
+    if request.user.is_authenticated:
+        try:
+            # Essayer de récupérer le membre associé à l'utilisateur
+            membre = Membre.objects.get(mail_contact=request.user.email)
+            
+        except Membre.DoesNotExist:
+            # Si le membre n'existe pas, le créer automatiquement
+            membre = Membre.objects.create(
+                user=request.user,  
+                nom=request.user.last_name or "Non renseigné",
+                prenom=request.user.first_name or "Non renseigné", 
+                mail_contact=request.user.email
+            )
+        
+        # Récupérer les annonces du membre
+        liste = Annonce.objects.filter(vendeur=membre).order_by('-date_publication')
+        
+        context = {
+            'liste': liste,
+            'membre': membre,  # Ajouter le membre au contexte
+        }
+        return render(request, 'marketplace/profil.html', context)
+    else:
+        return redirect('/login/')
+
+def deconnexion(request):
+    logout(request)
+    return HttpResponseRedirect('../../login')
+
             return render(request, 'marketplace/Ajout_annonce.html', {'form': AddAnnonce(), 'error': True})
 
         # ⚡ Important : passer request.FILES pour l'image
