@@ -28,10 +28,10 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('marketplace/',include('marketplace.urls')),
-    path('',views.accueil),
+    path('',views.accueil,name='accueil'),
     path('sign_in/',views.sign_in_form,name='sign_in_form'),
     path('login/',views.login_form,name='login_form'),
-    path('profil/',views.profil),
+    path('profil/',views.profil,name='profil'),
     path('profil/terminer/<int:annonce_id>/',views.terminer),
     path('profil/deconnexion',views.deconnexion),
 ]
