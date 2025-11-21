@@ -13,4 +13,3 @@ urlpatterns = [
     path('ad/<int:annonce_id>/', views.afficher_annonce, name='afficher_annonce'),
     path('ajout_annonce/',views.ajouter_annonce,name='ajouter_annonce'),
 ]
-
